@@ -1927,3 +1927,11 @@ create trigger trg_set_profile_deactivated_at
 - **`lib/SavedNotice.js`:** toast subiu pra não ficar atrás da barra/dock (96px celular, 104px md+).
 - **`CLAUDE.md`** atualizado (seção do redesign) — a descrição antiga do trilho/menu lateral não vale mais.
 - **Verificação:** `next build` em cópia limpa → `✓ Compiled successfully`; ESLint `react/jsx-no-undef` + `no-undef` → 0 erros. Não testado em aparelho nem com login real.
+
+## BUG REAL: anel de tarefas do colaborador voltava pro valor antigo ao trocar de pessoa (2026-11-28)
+
+- **Achado pelo Felipe** (aba Tarefas, visão gerente): deu check na Ativação Online pendente da Bárbara e do Gustavo (5/5), trocou de colaborador e o chip voltou a mostrar 4/5 — mas o check estava gravado no banco (`task_completions.completed=true`, conferido via SQL).
+- **Causa (`lib/EmpresaDashboard.js`, desde o redesign de 2026-10-12):** os anéis dos chips leem `teamDone`, carregado UMA vez por `[viewDate, tasks]`. O check do gestor atualiza só `dayCompletions` (pessoa selecionada). Enquanto a pessoa está selecionada o chip usa `dayCompletions` (certo); ao trocar, volta a ler `teamDone` desatualizado.
+- **Fix:** `useEffect` em `[dayCompletions]` copia o estado das tarefas do dia da pessoa selecionada pro `teamDone` (marca/desmarca). Sem corrida: `dayCompletions` só troca depois que os dados da pessoa nova chegam.
+- **Achado paralelo (dado, não código):** na loja do gerente Felipe Ribeiro (ArmyBR), a Ativação Online (meta 10 contatos/dia) foi dada como concluída em 22–25 dias de novembro por colaborador, com poucos contatos registrados em `online_activations` (ex.: 0 contatos no mês e 24 dias concluídos). Check manual permitido pela regra, mas na prática a tarefa não mede nada e entra na Barra Individual/premiação. Reportado ao Felipe.
+- **Verificação:** `next build` → `✓ Compiled successfully`; ESLint `no-undef`/`jsx-no-undef` → 0 erros.
