@@ -205,6 +205,6 @@ Tema PWA: `theme_color`/`background_color` em `public/manifest.json`, ícones em
 
 ## Redesign 2026-10-12 (navegação e visual)
 
-- Navegação por aparelho no `AppShell`: barra inferior (celular), trilho de ícones (`md`), menu lateral (`lg:landscape`). Toda tela que usa `AppShell` com `tabs` herda isso.
+- Navegação no `AppShell` (atualizado 2026-11-28, redesign v2): **barra flutuante** — celular = cápsula de vidro solta da borda embaixo (some ao rolar pra baixo, volta ao rolar pra cima; abas `hideOnMobile` fora); `md+` = dock centralizado embaixo (abas `hideOnMobile` só no `lg`). Não existe mais trilho/menu lateral. Cabeçalho do topo flutua no `md+`. Toda tela que usa `AppShell` com `tabs` herda isso. Botão flutuante "+" no celular: a tela registra a ação com `useShellFab({ key, label, onClick })` (exportado de `lib/AppShell.js`) — hoje só o colaborador de vestuário (Início, mês atual → folha "Lançar venda"). Conteúdo novo perto do rodapé precisa respeitar o `pb-32` do `<main>` (a barra fica por cima).
 - Telas de gestão de vestuário usam `GESTAO_TABS` (Início/Tarefas/Equipe/Metas/Online/Leads); colaborador segue `EMPRESA_TABS`. Ao criar aba nova de gestão de vestuário, colocar em `GESTAO_TABS` e conferir as condições de `tab` em `HierarchyHome.js`.
 - Herocard = `.hero-card` (um só estilo pra todos os papéis); barra de camadas = `<TierBar>`; indicadores abaixo do herocard = `.kpi-row` + `.kpi-tile`. `.card-dark` é claro desde o redesign (utilitários brancos remapeados em `globals.css`). Detalhes em `CONTEXTO_PROJETO.md`.
