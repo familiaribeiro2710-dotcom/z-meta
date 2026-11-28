@@ -433,3 +433,12 @@ input[type="time"].date-input {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Pódio do "Ranking de vendas" (lib/SalesRanking.js): blocos sobem do chão, avatar entra com pop. */
+.podium-block { transform-origin: bottom center; animation: zmGrowY 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.podium-1 { background: linear-gradient(180deg, #e4c789, #c9a15a); color: #12203a; }
+.podium-2 { background: rgb(var(--color-line)); color: rgb(var(--color-muted)); }
+.podium-3 { background: #f3d3b5; color: #7c3a12; }
+.podium-avatar { animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes zmGrowY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .podium-block, .podium-avatar { animation: none !important; } }

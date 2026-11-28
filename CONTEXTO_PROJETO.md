@@ -1903,3 +1903,11 @@ create trigger trg_set_profile_deactivated_at
 - **Prévia no card "Lançar valor vendido":** enquanto digita, mostra vendido no mês resultante, se bate camada nova ("Com esse valor você bate a …!") ou quanto falta pra próxima, e a comissão resultante (mesma regra de `commissionSoFar`: vendido × % da maior camada batida, ou não atingimento). Respeita o **upsert por dia**: o valor digitado SUBSTITUI o que já estava lançado naquela data (se digitar menos do que já tinha, a prévia cai — de propósito, mostra a verdade).
 - **Nenhuma regra nova, nenhum dado novo** — mesmas variáveis já carregadas (`entries`, `goals`, `commissionSettings`).
 - **Verificação:** `next build` em cópia limpa → `✓ Compiled successfully`. Fórmulas conferidas com 4 colaboradores reais da ArmyBR (nov/2026, dia 28, 3 dias restantes): ex. vendido até ontem R$ 52.914,73, Meta R$ 85.000 → meta de hoje no início do dia R$ 10.695,09; vendido hoje R$ 4.928,85 → anel 46%; comissão R$ 867,65 (1,5% não atingimento), idêntica ao "Comissão até agora" atual. Não testado na tela com login real.
+
+## Placar: pódio no "Ranking de vendas" + líder de vendas no herocard do gerente (2026-11-28)
+
+- **Pedido do Felipe:** levar pro app o Placar do protótipo de redesign v2.
+- **`lib/SalesRanking.js` (novo):** lista do card "Ranking de vendas" com pódio animado (2º · 1º · 3º, blocos subindo, avatar com pop) + o resto em `row-card` como antes. Pódio só com **3+ pessoas com venda > R$0** (senão fica só a lista). Componente **único** nos 4 lugares que tinham o mesmo card copiado: `ColaboradorView.js` (com `meId` → "(você)"), `GerenteView.js` e `HierarchyHome.js` (2 ocorrências). Só apresentação — recebe `storeRanking` já ordenado, igual antes. Valores agora em dourado pra todos (antes o colaborador via em branco/navy e os outros em dourado — unificado pela regra de ouro).
+- **`lib/GerenteView.js`:** "Líder de vendas" saiu da fileira de KPIs e foi pro herocard (avatar + nome + valor, à direita no desktop, abaixo no celular). Fonte = `storeRanking[0]` (mesmo `soldByEmp` que alimentava `hero.leaderName`); só aparece se o líder vendeu > R$0.
+- **CSS:** `.podium-block`/`.podium-1/2/3`/`.podium-avatar` em `app/globals.css`.
+- **Verificação:** `next build` em cópia limpa → `✓ Compiled successfully`; ESLint `react/jsx-no-undef` + `no-undef` nos 4 arquivos → 0 erros. Não testado com login real.
