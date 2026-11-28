@@ -355,9 +355,13 @@ input[type="time"].date-input {
    profundidade, sem mudar layout, dados nem regras. Só opacity/transform nas animações de
    entrada (nunca width/font), pra não interferir com AutoFitText.js. ---- */
 
-/* Transição entre abas: AppShell remonta o <main> com key={activeTab}; cada bloco filho entra
-   em sequência. Limitado aos 6 primeiros filhos — o resto entra junto, sem atraso acumulado. */
-.page-enter > * { animation: revealUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* Entrada da tela: cada bloco filho do <main> entra em sequência. Limitado aos 6 primeiros.
+   IMPORTANTE: fill-mode `backwards` + keyframe terminando em `transform: none` (zmEnter), nunca
+   `both`/`forwards` com translateY(0) — um transform que fica aplicado depois da animação vira o
+   containing block de todo `position: fixed` lá dentro, e os modais das views (fixed inset-0)
+   passavam a se posicionar pela página inteira em vez da tela (bug real, 2026-11-28). */
+@keyframes zmEnter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.page-enter > * { animation: zmEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 .page-enter > *:nth-child(2) { animation-delay: 50ms; }
 .page-enter > *:nth-child(3) { animation-delay: 100ms; }
 .page-enter > *:nth-child(4) { animation-delay: 150ms; }
@@ -365,7 +369,7 @@ input[type="time"].date-input {
 .page-enter > *:nth-child(n+6) { animation-delay: 240ms; }
 
 /* Indicadores abaixo do herocard: entram escalonados e "levantam" no hover (só desktop). */
-.kpi-row > .kpi-tile { animation: revealUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.kpi-row > .kpi-tile { animation: zmEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 .kpi-row > .kpi-tile:nth-child(2) { animation-delay: 60ms; }
 .kpi-row > .kpi-tile:nth-child(3) { animation-delay: 120ms; }
 .kpi-row > .kpi-tile:nth-child(4) { animation-delay: 180ms; }
@@ -442,3 +446,19 @@ input[type="time"].date-input {
 .podium-avatar { animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 @keyframes zmGrowY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .podium-block, .podium-avatar { animation: none !important; } }
+
+/* ---- Modais (2026-11-28): todos os ~50 modais do app usam o mesmo fundo
+   `fixed inset-0 … bg-navyfixed/70` — este seletor dá a todos de uma vez o fundo com desfoque e
+   entrada suave, sem tocar em cada view. O card de dentro já usa animate-bounce-in. ---- */
+.fixed.inset-0.bg-navyfixed\/70 {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: zmFade 0.25s ease-out backwards;
+}
+
+/* ---- Folha de baixo (bottom sheet) — lib/ColaboradorView.js "Lançar venda de hoje". No celular
+   sobe da borda de baixo; do md pra cima vira um diálogo centralizado. ---- */
+@keyframes zmSheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes zmSheetPop { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+.sheet-panel { animation: zmSheetUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@media (min-width: 768px) { .sheet-panel { animation-name: zmSheetPop; } }
