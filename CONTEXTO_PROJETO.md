@@ -1944,3 +1944,10 @@ create trigger trg_set_profile_deactivated_at
 - **BUG REAL de fuso:** o dia da reunião era `agendamento_at.slice(0,10)` (dia em UTC) → reunião das 21h em diante (Brasília) aparecia no dia seguinte; e o filtro do mês usava meia-noite UTC. Agora o dia é calculado em `America/Sao_Paulo` e a query usa limites `T00:00:00-03:00`. Na base: 2 de 171 agendamentos estavam no dia errado.
 - **Não mexido:** calendário do próprio colaborador (`ColaboradorViewConsorcio.js`, aba Calendário) — tem o mesmo `slice(0,10)`; candidato a usar o `TeamCalendar` depois.
 - **Verificação:** `next build` → `✓ Compiled successfully`; ESLint `no-undef`/`jsx-no-undef` → 0 erros. Não testado com login real.
+
+## Barra flutuante parava de atrapalhar o conteúdo + ajustes de texto do calendário (2026-11-28)
+
+- **Pedido do Felipe:** "na maioria das páginas a barra flutuante fica atrapalhando algumas áreas do app, no mobile também" (print: dock cobrindo a legenda do calendário enquanto rola).
+- **`lib/AppShell.js`:** o dock do desktop agora também some ao rolar pra baixo (antes só o celular escondia) e volta ao rolar pra cima, perto do fim da página, ao trocar de aba, ou quando o mouse entra na faixa de 110px de baixo da tela. Folga no fim do `<main>`: `pb-40` no celular (barra + botão "+") e `pb-32` no md+.
+- **`lib/TeamCalendar.js`:** título da agenda "Sábado, 28 de novembro" (o `capitalize` do CSS gerava "28 De Novembro"); "+ 1 reunião" no singular.
+- **Verificação:** `next build` → `✓ Compiled successfully`; ESLint `no-undef`/`jsx-no-undef` → 0 erros.
