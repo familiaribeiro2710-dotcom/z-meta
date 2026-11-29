@@ -60,11 +60,13 @@ export async function POST(req) {
     }
 
     // mesma contagem usada pela rpc admin_financeiro — recalculada aqui em vez de confiar num
-    // número vindo do client.
+    // número vindo do client. 2026-11-28 (pedido do Felipe): só usuários ATIVOS entram na
+    // cobrança (antes contava desativados também). Mudar aqui exige mudar a rpc junto.
     const { count: usuariosCount } = await admin
       .from("profiles")
       .select("id", { count: "exact", head: true })
       .eq("empresa_id", empresaId)
+      .eq("active", true)
       .in("role", ["colaborador", "gerente", "supervisor", "socio"]);
 
     const valorPorUsuario = Number(empresa.valor_por_usuario) || 0;

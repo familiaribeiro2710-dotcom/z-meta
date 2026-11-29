@@ -1961,3 +1961,10 @@ create trigger trg_set_profile_deactivated_at
 - **Financeiro:** totais ("Receita total", ticket médio) sem as empresas de teste.
 - **Observação (regra existente, não mexida):** `admin_financeiro.usuarios_count` conta todos os perfis colaborador/gerente/supervisor/sócio da empresa, **inclusive desativados** (ArmyBR: 8 cobrados, 7 ativos). Reportado ao Felipe.
 - **Verificação:** `next build` → `✓ Compiled successfully`; ESLint `no-undef`/`jsx-no-undef` → 0 erros; números conferidos via SQL (3 clientes reais, 18 usuários, MRR R$ 0). Não testado com login real.
+
+## Cobrança passa a contar só usuários ativos (2026-11-28)
+
+- **Pedido do Felipe** (respondendo à observação da entrada anterior): usuário desativado não entra mais na base da cobrança.
+- **Banco (migração `admin_financeiro_so_usuarios_ativos`):** `admin_financeiro.usuarios_count` ganhou `and p.active` (função recriada via `replace` da própria definição, só esse trecho mudou). `colaboradores_count` não mudou.
+- **`app/api/admin/billing/sync-price/route.js`:** mesma regra (`.eq("active", true)`) no valor do Price/Payment Link do Stripe. **As duas contagens têm que andar juntas.**
+- No momento da mudança nenhuma empresa tinha link de pagamento gerado (todas em trial com R$ 0), então não havia cobrança em andamento com valor antigo. Ex.: ArmyBR passa de 8 para 7 usuários cobrados.
