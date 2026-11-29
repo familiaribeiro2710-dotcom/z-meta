@@ -62,6 +62,7 @@ import { formatBRL } from "../../lib/scoring";
 import { greeting, todayStr, firstDayOfMonth, monthLabel } from "../../lib/date";
 import { useSavedNotice } from "../../lib/SavedNotice";
 import ConfirmModal from "../../lib/ConfirmModal";
+import MasterCockpit, { EmpresaTesteToggle } from "../../lib/MasterCockpit";
 
 // Colaborador de consórcio tem um conjunto de abas diferente do gerente (atividades/calendário,
 // sem Metas — espelha TABS_CONSORCIO de app/colaborador/page.js, que não é exportado de lá).
@@ -488,30 +489,13 @@ export default function AdminPage() {
           <p className="text-xs text-muted mt-1 flex items-center gap-1.5"><Crown size={13} className="text-gold" /> Master Admin — gestão de empresas clientes do Z Meta</p>
         </div>
 
-        {overview && (
-          <div
-            className="hero-card"
-          >
-            <div className="relative flex items-center gap-2 mb-5">
-              <Crown size={16} className="text-goldlight" />
-              <span className="text-xs font-semibold text-white/70">Master Admin · Visão geral</span>
-            </div>
-            <div className="relative grid grid-cols-2 sm:grid-cols-4 gap-y-5 gap-x-4">
-              <HeroStat Icon={Building2} value={overview.empresas_ativas} label="Empresas ativas" sub={`${overview.total_empresas} no total`} delay={0} />
-              <HeroStat Icon={Users} value={overview.total_usuarios} label="Usuários cadastrados" sub="em toda a plataforma" divider delay={70} />
-              <HeroStat Icon={Sprout} value={overview.empresas_novas_30d} label="Novas (30 dias)" sub="crescimento recente" divider delay={140} />
-              <HeroStat
-                Icon={AlertTriangle}
-                value={overview.empresas_esquecidas}
-                label="Esquecidas"
-                sub="sem atividade há 7+ dias"
-                divider
-                danger={Number(overview.empresas_esquecidas) > 0}
-                delay={210}
-              />
-            </div>
-          </div>
-        )}
+        {/* 2026-11-28 redesign do Master: MRR, potencial, caminho até a cobrança, saúde e alertas
+            (lib/MasterCockpit.js). Substitui o herocard de contagens (empresas/usuários/novas/esquecidas). */}
+        <MasterCockpit
+          allEmpresas={allEmpresas}
+          onOpenEmpresa={(id) => setSelectedEmpresaDetail(id)}
+          onGoTab={setMasterTab}
+        />
 
         <div className="card">
           <p className="inline-flex items-center gap-1.5 whitespace-nowrap m-0 mb-3 text-xs uppercase tracking-wider text-muted font-bold">
@@ -963,7 +947,10 @@ function FinanceiroTab() {
           .in("empresa_id", ids)
       : { data: [] };
     const billingMap = Object.fromEntries((billingRows || []).map((b) => [b.empresa_id, b]));
-    setRows(list.map((r) => ({ ...r, billing: billingMap[r.empresa_id] || null })));
+    // 2026-11-28: empresas de teste (empresas.is_teste) ficam fora dos totais
+    const { data: testeRows } = ids.length ? await supabase.from("empresas").select("id, is_teste").in("id", ids) : { data: [] };
+    const testeMap = Object.fromEntries((testeRows || []).map((t) => [t.id, !!t.is_teste]));
+    setRows(list.map((r) => ({ ...r, billing: billingMap[r.empresa_id] || null, is_teste: !!testeMap[r.empresa_id] })));
     setLoading(false);
   }, []);
 
@@ -977,13 +964,14 @@ function FinanceiroTab() {
 
   const totals = useMemo(() => {
     let receita = 0, colaboradores = 0, usuarios = 0;
-    rows.forEach((r) => {
+    const reais = rows.filter((r) => !r.is_teste);
+    reais.forEach((r) => {
       const cobrar = Math.max(0, Number(r.usuarios_count) * Number(r.valor_por_usuario) - Number(r.desconto));
       receita += cobrar;
       colaboradores += Number(r.colaboradores_count);
       usuarios += Number(r.usuarios_count);
     });
-    const ticketEmpresa = rows.length ? receita / rows.length : 0;
+    const ticketEmpresa = reais.length ? receita / reais.length : 0;
     const ticketUsuario = usuarios ? receita / usuarios : 0;
     return { receita, colaboradores, usuarios, ticketEmpresa, ticketUsuario };
   }, [rows]);
@@ -1016,7 +1004,7 @@ function FinanceiroTab() {
           <span className="text-xs font-semibold text-white/70">Financeiro · {monthLabel(month)}</span>
         </div>
         <div className="relative grid grid-cols-2 sm:grid-cols-4 gap-y-5 gap-x-4">
-          <HeroStat Icon={DollarSign} value={formatBRL(totals.receita)} label="Receita total" sub="a cobrar no mês" />
+          <HeroStat Icon={DollarSign} value={formatBRL(totals.receita)} label="Receita total" sub={rows.some((r) => r.is_teste) ? "a cobrar no mês · sem as de teste" : "a cobrar no mês"} />
           <HeroStat Icon={Users} value={totals.usuarios} label="Usuários cadastrados" sub="em todas as empresas" divider />
           <HeroStat Icon={Building2} value={formatBRL(totals.ticketEmpresa)} label="Ticket médio" sub="por empresa" divider />
           <HeroStat Icon={User} value={formatBRL(totals.ticketUsuario)} label="Ticket médio" sub="por usuário" divider />
@@ -1668,6 +1656,8 @@ function EmpresaDetail({ empresa, allProfiles, lojaAccess, categorias, onBack, o
             </button>
           </div>
         </div>
+
+        <EmpresaTesteToggle empresaId={empresa.empresa_id} onChanged={onChanged} />
 
         <div className="pt-4 border-t border-line">
           <div className="flex items-center justify-between mb-2">

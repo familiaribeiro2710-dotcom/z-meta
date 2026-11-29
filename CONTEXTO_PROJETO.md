@@ -1951,3 +1951,13 @@ create trigger trg_set_profile_deactivated_at
 - **`lib/AppShell.js`:** o dock do desktop agora também some ao rolar pra baixo (antes só o celular escondia) e volta ao rolar pra cima, perto do fim da página, ao trocar de aba, ou quando o mouse entra na faixa de 110px de baixo da tela. Folga no fim do `<main>`: `pb-40` no celular (barra + botão "+") e `pb-32` no md+.
 - **`lib/TeamCalendar.js`:** título da agenda "Sábado, 28 de novembro" (o `capitalize` do CSS gerava "28 De Novembro"); "+ 1 reunião" no singular.
 - **Verificação:** `next build` → `✓ Compiled successfully`; ESLint `no-undef`/`jsx-no-undef` → 0 erros.
+
+## Master Admin redesenhado: MRR, caminho até a cobrança, empresas de teste (2026-11-28)
+
+- **Pedido do Felipe:** "reformular toda visão do master". Mockup aprovado no artifact do protótipo ("Master Admin — proposta", com os dados reais do dia).
+- **Contexto real no dia:** 5 empresas, todas `plano=trial`, `valor_por_usuario=0`, nenhum link Stripe → MRR R$ 0; 2 eram de teste e entravam nos totais como clientes.
+- **Migração `empresas_is_teste`:** `empresas.is_teste boolean not null default false` (aplicada via `apply_migration`). Marcadas como teste: "Teste Vestuário" e "Teste Consórcio" (reversível pela chave no detalhe da empresa).
+- **`lib/MasterCockpit.js` (novo):** topo da aba Início do Master, no lugar do herocard de contagens. MRR (soma do "quanto cobrar" das empresas reais com `empresa_billing.payment_status` `pago`/`atrasado`), potencial (usuários das empresas reais × preço digitado, só simulação, não salva), caminho até a cobrança (trial sem preço → preço definido → link enviado → pagando), KPIs (clientes reais, usuários, usaram nos últimos 7 dias, pendentes), "Saúde das empresas" (última atividade = loja ativa mais recente via `admin_lojas_health`) e "Precisa da sua atenção" (ninguém pagando, atraso com carência, "usa e não paga", nunca usou, parada há 7+ dias, pendentes). **Mesmas fontes do Financeiro** (`admin_financeiro` + `empresa_billing`), "quanto cobrar" = usuários × valor − desconto. Exporta `EmpresaTesteToggle` (chave no detalhe da empresa).
+- **Financeiro:** totais ("Receita total", ticket médio) sem as empresas de teste.
+- **Observação (regra existente, não mexida):** `admin_financeiro.usuarios_count` conta todos os perfis colaborador/gerente/supervisor/sócio da empresa, **inclusive desativados** (ArmyBR: 8 cobrados, 7 ativos). Reportado ao Felipe.
+- **Verificação:** `next build` → `✓ Compiled successfully`; ESLint `no-undef`/`jsx-no-undef` → 0 erros; números conferidos via SQL (3 clientes reais, 18 usuários, MRR R$ 0). Não testado com login real.
