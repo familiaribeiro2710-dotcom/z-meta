@@ -1978,3 +1978,12 @@ create trigger trg_set_profile_deactivated_at
 - **Opções do modal continuam valendo:** `premiacoes` controla a coluna "Prêmios" e as premiações de colaborador no detalhe; `avulsos` as avulsas no detalhe; `resumo` o card de pagamento + assinaturas. As antigas tabelas separadas "Premiações por colaborador" e "Premiações avulsas" foram substituídas pela tabela única de detalhe.
 - Fonte continua Helvetica (jsPDF); Inter exigiria embutir o TTF no PDF.
 - **Observado nos dados da ArmyBR (nov/2026):** nenhuma premiação validada ainda (relatório gerado hoje sairia com premiações R$ 0,00); descrições são só "Estágio 1/2/3"/"ONLINE"; todas lançadas pelo login Master ("Diretoria").
+
+## Botão "Fechar <mês>" no Início (gerente e supervisor) (2026-11-30)
+
+- **Pedido do Felipe:** fechar o mês sem depender do modal automático do dia 1º. Mockup aprovado no canvas (artboards `FecharMesA/B/C/Mobile`).
+- **`lib/MonthClosingButton.js` (novo):** botão "Fechar <mês>" ao lado do "Relatório do mês (PDF)", pro mês selecionado no MonthNav. Só aparece pro mês corrente ou o anterior (mês mais antigo revelaria ranking velho). Clique abre o mesmo `MonthClosingAskModal`; "Sim" chama a mesma RPC do modal automático (`confirm_month_closing_gerente[_consorcio]` / `confirm_month_closing_supervisor[_consorcio]`, que já aceitam qualquer `p_month`) + `notifySaved`. Mês já fechado vira o selo verde "<Mês> fechado". Sem mudança de banco.
+- **Onde:** `GerenteView.js` e `GerenteViewConsorcio.js` (escondido em `viewedBySupervisor`/"ver como"), `HierarchyHome.js` só pra `role === "supervisor"` sem `impersonate` (linha do seletor de loja/mês, que ganhou `flex-wrap`).
+- **Modal automático:** continua igual; como `needsClosingAsk` olha `monthly_closing_confirmations`, quem fechou pelo botão não é mais perguntado. Fechar pelo botão o mês alvo do modal também esconde o modal na hora (`onClosed`).
+- **`lib/monthClosing.js`:** novo `isMonthClosed(profileId, month)`.
+- **`MonthClosingAskModal` (texto, vale pros dois caminhos):** "Confirme que as vendas … estão todas lançadas e conferidas. Ao fechar, o ranking do mês é revelado e os premiados recebem os parabéns." / "Os lançamentos continuam liberados depois." / botão "Sim, fechar o mês".
