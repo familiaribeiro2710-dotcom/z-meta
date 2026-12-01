@@ -1987,3 +1987,8 @@ create trigger trg_set_profile_deactivated_at
 - **Modal automático:** continua igual; como `needsClosingAsk` olha `monthly_closing_confirmations`, quem fechou pelo botão não é mais perguntado. Fechar pelo botão o mês alvo do modal também esconde o modal na hora (`onClosed`).
 - **`lib/monthClosing.js`:** novo `isMonthClosed(profileId, month)`.
 - **`MonthClosingAskModal` (texto, vale pros dois caminhos):** "Confirme que as vendas … estão todas lançadas e conferidas. Ao fechar, o ranking do mês é revelado e os premiados recebem os parabéns." / "Os lançamentos continuam liberados depois." / botão "Sim, fechar o mês".
+
+## BUG REAL: relatório somava a comissão do gerente mesmo desmarcada (2026-11-30)
+
+- Felipe desmarcou "Comissão do gerente" no modal e o valor continuava no "Total a pagar" (indicador da página 1), no total do resumo e como segmento/legenda do resumo.
+- **Fix em `lib/monthlyReportPdf.js`:** totais só somam o que está marcado — `comissaoColabIncluida` (opção `colaboradores`), `comissaoGerenteIncluida` (opção `comissaoGerente`), premiações (opções `premiacoes`/`avulsos`, já era assim). Barra e legenda do resumo só mostram as partes incluídas; o texto "comissões + premiações" se ajusta. O nome do gerente no cabeçalho continua (é identificação da loja, não valor).
