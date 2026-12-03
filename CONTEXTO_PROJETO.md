@@ -1992,3 +1992,9 @@ create trigger trg_set_profile_deactivated_at
 
 - Felipe desmarcou "Comissão do gerente" no modal e o valor continuava no "Total a pagar" (indicador da página 1), no total do resumo e como segmento/legenda do resumo.
 - **Fix em `lib/monthlyReportPdf.js`:** totais só somam o que está marcado — `comissaoColabIncluida` (opção `colaboradores`), `comissaoGerenteIncluida` (opção `comissaoGerente`), premiações (opções `premiacoes`/`avulsos`, já era assim). Barra e legenda do resumo só mostram as partes incluídas; o texto "comissões + premiações" se ajusta. O nome do gerente no cabeçalho continua (é identificação da loja, não valor).
+
+## BUG REAL: "lançar ativação" sumiu da aba Online da Bárbara (ArmyBR Anália Franco) (2026-12-03)
+
+- **Causa:** a Bárbara tinha **2 tarefas "Ativação Online" duplicadas** (criadas com 1s de diferença em 02/10). Uma ficou inativa até ~01/12, quando a campanha foi religada e o `sync_online_activation_tasks` reativou **as duas** (ele faz `update ... set active = true` em todas que casam). Com 2 ativas, o `.maybeSingle()` de `loadActivation` (ColaboradorView.js) dava erro → `actTask = null` → a seção inteira some (é o comportamento "loja nunca ativou").
+- **Fix no código:** `loadActivation` usa `.order(created_at desc).limit(1)` em vez de `.maybeSingle()` — nunca mais some por duplicata.
+- **Dado:** só ela tinha duplicata no banco inteiro. Limpeza (juntar o histórico na tarefa principal `d3d8da6e…` e remover a duplicada `4a9e270c…`) + índice único pra impedir duplicata aguardando OK do Felipe.
