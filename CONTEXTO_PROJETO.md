@@ -1997,4 +1997,5 @@ create trigger trg_set_profile_deactivated_at
 
 - **Causa:** a Bárbara tinha **2 tarefas "Ativação Online" duplicadas** (criadas com 1s de diferença em 02/10). Uma ficou inativa até ~01/12, quando a campanha foi religada e o `sync_online_activation_tasks` reativou **as duas** (ele faz `update ... set active = true` em todas que casam). Com 2 ativas, o `.maybeSingle()` de `loadActivation` (ColaboradorView.js) dava erro → `actTask = null` → a seção inteira some (é o comportamento "loja nunca ativou").
 - **Fix no código:** `loadActivation` usa `.order(created_at desc).limit(1)` em vez de `.maybeSingle()` — nunca mais some por duplicata.
-- **Dado:** só ela tinha duplicata no banco inteiro. Limpeza (juntar o histórico na tarefa principal `d3d8da6e…` e remover a duplicada `4a9e270c…`) + índice único pra impedir duplicata aguardando OK do Felipe.
+- **Dado (OK do Felipe):** só ela tinha duplicata no banco inteiro. Histórico juntado na tarefa principal `d3d8da6e…` (só 01/10 não existia lá) e a duplicada `4a9e270c…` removida (63 dias de histórico preservados).
+- **Banco (migração `tasks_ativacao_online_unica_por_colaborador`):** índice único parcial `tasks_ativacao_online_unica (employee_id, loja_id) where task_type = 'ativacao_online'` — duplicata não consegue mais ser criada (os triggers `sync_online_activation_*` já checam `exists` antes de inserir).
