@@ -2045,3 +2045,6 @@ Pedido do Felipe, mockup aprovado no canvas (artboards `ConsColabA/B`, `ConsAgen
 ## 2026-12-06 — Calendário do gerente zerava presencial/online
 - `loadCalendar` (GerenteViewConsorcio) não selecionava `reuniao_tipo`/`motivo_nao_comparecimento`: contadores "presenciais/online" ficavam 0 e todo card mostrava "Não informado". Select corrigido.
 - Empresa "Teste Consórcio" recebeu dados fictícios de dezembro (46 leads com jornada e linha do tempo, metas de dez copiadas de nov, meta de leads do dia ligada) pra prints da apresentação comercial.
+
+## 2026-12-07 — Header "ofuscado" no iPad (app instalado)
+- No md+ o header ficava em y=0, embaixo da barra de status/controles da janela; o iPadOS 26 aplica ali o desfoque de borda do sistema (scroll edge effect). Header agora tem `md:mt`/`md:top` = `env(safe-area-inset-top) + 0.75rem` (no computador env()=0 → só 12px de margem). Não testado em iPad físico — confirmar com o Felipe.
