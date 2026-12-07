@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { supabase } from "../../lib/supabaseClient";
 import AppShell from "../../lib/AppShell";
+import usePersistentState from "../../lib/usePersistentState";
 import ChangePassword from "../../lib/ChangePassword";
 import GerenteView, { GESTAO_TABS } from "../../lib/GerenteView";
 import GerenteViewConsorcio, { GERENTE_TABS } from "../../lib/GerenteViewConsorcio";
@@ -13,7 +14,7 @@ export default function GerentePage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState(null);
-  const [tab, setTab] = useState("atividades");
+  const [tab, setTab] = usePersistentState("gerente:tab", "atividades");
   const [categoriaSlug, setCategoriaSlug] = useState("vestuario");
 
   useEffect(() => {

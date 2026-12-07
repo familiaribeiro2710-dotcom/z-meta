@@ -41,6 +41,7 @@ import {
   Kanban,
 } from "lucide-react";
 import { supabase } from "../../lib/supabaseClient";
+import usePersistentState from "../../lib/usePersistentState";
 import AppShell from "../../lib/AppShell";
 import ChangePassword from "../../lib/ChangePassword";
 import EmpresaDashboard, { EMPRESA_TABS, GESTAO_TABS } from "../../lib/EmpresaDashboard";
@@ -113,12 +114,13 @@ export default function AdminPage() {
   const [draftSearch, setDraftSearch] = useState("");
   const [search, setSearch] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
-  const [selectedLoja, setSelectedLoja] = useState(null);
-  const [lojaTab, setLojaTab] = useState("atividades");
-  const [selectedEmpresaDetail, setSelectedEmpresaDetail] = useState(null);
-  const [masterTab, setMasterTab] = useState("inicio");
-  const [viewingProfile, setViewingProfile] = useState(null);
-  const [viewTab, setViewTab] = useState("atividades");
+  // 2026-12-06: navegação persiste ao recarregar (lib/usePersistentState.js) — inclusive o "ver como".
+  const [selectedLoja, setSelectedLoja] = usePersistentState("admin:selectedLoja", null);
+  const [lojaTab, setLojaTab] = usePersistentState("admin:lojaTab", "atividades");
+  const [selectedEmpresaDetail, setSelectedEmpresaDetail] = usePersistentState("admin:selectedEmpresaDetail", null);
+  const [masterTab, setMasterTab] = usePersistentState("admin:masterTab", "inicio");
+  const [viewingProfile, setViewingProfile] = usePersistentState("admin:viewingProfile", null);
+  const [viewTab, setViewTab] = usePersistentState("admin:viewTab", "atividades");
 
   const [empresaName, setEmpresaName] = useState("");
   const [cnpj, setCnpj] = useState("");
@@ -284,10 +286,13 @@ export default function AdminPage() {
   const empresaDetail = selectedEmpresaDetail ? allEmpresas.find((e) => e.empresa_id === selectedEmpresaDetail) : null;
 
   useEffect(() => {
+    // só limpa depois que a lista de empresas carregou (senão apagaria a empresa restaurada do
+    // sessionStorage ao recarregar a página, antes dos dados chegarem).
+    if (loading || !allEmpresas.length) return;
     if (selectedEmpresaDetail && !allEmpresas.find((e) => e.empresa_id === selectedEmpresaDetail)) {
       setSelectedEmpresaDetail(null);
     }
-  }, [allEmpresas, selectedEmpresaDetail]);
+  }, [allEmpresas, selectedEmpresaDetail, loading]);
 
   const growthBuckets = useMemo(() => {
     const uniqueEmpresas = new Map();

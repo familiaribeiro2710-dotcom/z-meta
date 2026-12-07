@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Home, Wallet, Loader2, CalendarDays, Globe, Kanban, Users } from "lucide-react";
 import { supabase } from "../../lib/supabaseClient";
 import AppShell from "../../lib/AppShell";
+import usePersistentState from "../../lib/usePersistentState";
 import ChangePassword from "../../lib/ChangePassword";
 import ColaboradorView from "../../lib/ColaboradorView";
 import ColaboradorViewConsorcio from "../../lib/ColaboradorViewConsorcio";
@@ -32,7 +33,7 @@ const TABS_CONSORCIO = [
 export default function ColaboradorPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState("atividades");
+  const [tab, setTab] = usePersistentState("colaborador:tab", "atividades");
   const [profile, setProfile] = useState(null);
   const [categoriaSlug, setCategoriaSlug] = useState("vestuario");
 
