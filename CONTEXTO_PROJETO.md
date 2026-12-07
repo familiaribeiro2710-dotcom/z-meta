@@ -1999,3 +1999,7 @@ create trigger trg_set_profile_deactivated_at
 - **Fix no código:** `loadActivation` usa `.order(created_at desc).limit(1)` em vez de `.maybeSingle()` — nunca mais some por duplicata.
 - **Dado (OK do Felipe):** só ela tinha duplicata no banco inteiro. Histórico juntado na tarefa principal `d3d8da6e…` (só 01/10 não existia lá) e a duplicada `4a9e270c…` removida (63 dias de histórico preservados).
 - **Banco (migração `tasks_ativacao_online_unica_por_colaborador`):** índice único parcial `tasks_ativacao_online_unica (employee_id, loja_id) where task_type = 'ativacao_online'` — duplicata não consegue mais ser criada (os triggers `sync_online_activation_*` já checam `exists` antes de inserir).
+
+## BUG REAL: Excel do Funil (consórcio) ignorava o filtro de colaborador (2026-12-06)
+
+- `ConsorcioDashboard.js` → `exportExcel` do Funil exportava `filteredLeads`, que não aplica o filtro de colaborador (ele só entra em `leadsToShow`, a lista da tela). Agora exporta `leadsToShow`, e a aba "Resumo por colaborador" também respeita o colaborador filtrado. Export da aba Leads já estava certo (`filtered` inclui `filterEmp`).
