@@ -2022,3 +2022,12 @@ Pedido do Felipe, mockup aprovado no canvas (artboards `ConsColabA/B`, `ConsAgen
 - Colaborador (ColaboradorViewConsorcio): card **Tarefas subiu pra logo abaixo do herocard**; acima dele, com a meta ligada e ainda não informada hoje, a barra "Quantos leads novos você tem pra hoje?"; a tarefa `leads_dia` mostra barra de progresso **feitos/meta** (ex.: 2/20, 30/20 · 10 além da meta). Colaborador não marca na mão; gerente/superiores ("ver como") podem.
 - Gerente e acima: `lib/LeadsDiaCard.js` na sub-aba Tarefas (liga/desliga com ConfirmModal + "Hoje na equipe" com feitos/meta e "Dar check").
 - **Aba Remarketing** (`lib/RemarketingTab.js`): gerente (GERENTE_TABS), supervisor/sócio (HierarchyHome) e master (CONSORCIO_TABS). Período pela última movimentação (`updated_at`), etapas (padrão: não compareceu, perdido, sem contato, cancelado; opcionais follow-up/em negociação), colaborador; seleção em massa → redistribuir (manter / outro colaborador / dividir igualmente entre a equipe ativa) e/ou mover pra Novo/Follow-up (com ConfirmModal); "Linha do tempo" por lead; exportar Excel.
+
+## Painel do lead redesenhado (gaveta lateral / folha de baixo) (2026-12-06)
+
+- Pedido do Felipe ("o modal tá muito feio"), mockup aprovado (artboards `LeadPanelDesktop`/`LeadPanelMobile`). `lib/LeadHistoryPanel.js` — mesmo componente/props (abre do Pipeline, aba Leads, Remarketing), só a apresentação mudou; modais de agendar/resolver/não compareceu continuam os mesmos.
+- Desktop: gaveta à direita (520px, `.drawer-panel` em globals.css — entra pela direita, fill `backwards`, termina em `transform: none`); celular: folha de baixo. Clique fora fecha (só no fundo — `e.target === e.currentTarget`, pros modais filhos não fecharem o painel).
+- Cabeçalho: iniciais, nome, telefone, WhatsApp como ícone, selos (etapa, tipo da reunião, responsável) e cartão da reunião (data/hora/tipo + "sem desfecho"/"não compareceu").
+- "Etapa": barra Novo → Agendado → Em negociação → Vendido (perdido/sem contato/cancelado = fora do funil). "Próximo passo": ações contextuais por etapa (ex.: agendado → Compareceu · negociar / Não compareceu / Remarcar), demais em "Outras etapas" (recolhidas no celular).
+- Linha do tempo agrupada por dia (Hoje/Ontem/data), ícone colorido por tipo, hora, detalhe e `ActorTag`. Evento sem autor gravado agora mostra "Não registrado" (antes "Sistema").
+- Observação virou campo fixo no rodapé (estilo chat).

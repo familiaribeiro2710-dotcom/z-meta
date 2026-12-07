@@ -462,3 +462,10 @@ input[type="time"].date-input {
 @keyframes zmSheetPop { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
 .sheet-panel { animation: zmSheetUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 @media (min-width: 768px) { .sheet-panel { animation-name: zmSheetPop; } }
+
+/* Painel do lead (lib/LeadHistoryPanel.js, redesign 2026-12-06): gaveta que entra pela direita
+   no desktop; no celular sobe de baixo (mesma animação da .sheet-panel). fill backwards + fim
+   em transform:none — modais filhos usam position:fixed (regra de ouro das animações). */
+@keyframes zmDrawerIn { from { transform: translateX(100%); } to { transform: none; } }
+.drawer-panel { animation: zmSheetUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@media (min-width: 768px) { .drawer-panel { animation: zmDrawerIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards; } }
