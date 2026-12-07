@@ -2040,3 +2040,4 @@ Pedido do Felipe, mockup aprovado no canvas (artboards `ConsColabA/B`, `ConsAgen
 ## 2026-12-06 — Meta de leads do dia: card não aparecia (Canaã)
 - Causa: a chave da loja (lead_daily_goal_settings) era lida só ao abrir a tela do colaborador; quem já estava com o app aberto quando o gerente ligou não via o card. Banco/RLS/deploy estavam corretos.
 - Fix (ColaboradorViewConsorcio): re-checa a chave ao voltar pro app (focus/visibilitychange) e a cada 60s. No "ver como" o formulário continua oculto (gestor não responde pelo colaborador), mas agora aparece um aviso "aguardando o colaborador informar".
+- Bug 2 (23:08): "Definir meta de hoje" dava `tasks_contacts_target_check`. As checks de `tasks` (task_type e contacts_target) não incluíam 'leads_dia'. Migração `tasks_checks_aceitam_leads_dia` corrigiu ambas; testado com declare_lead_daily_goal(10) como colaborador da Canaã em transação desfeita.
