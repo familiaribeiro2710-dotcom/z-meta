@@ -2048,3 +2048,9 @@ Pedido do Felipe, mockup aprovado no canvas (artboards `ConsColabA/B`, `ConsAgen
 
 ## 2026-12-07 — Header "ofuscado" no iPad (app instalado)
 - No md+ o header ficava em y=0, embaixo da barra de status/controles da janela; o iPadOS 26 aplica ali o desfoque de borda do sistema (scroll edge effect). Header agora tem `md:mt`/`md:top` = `env(safe-area-inset-top) + 0.75rem` (no computador env()=0 → só 12px de margem). Não testado em iPad físico — confirmar com o Felipe.
+
+## 2026-12-07 — Histórico da meta de leads do dia (mockup HistLeadsDesktop/Mobile aprovado)
+- Novo `lib/LeadsDiaHistory.js`, montado dentro de `LeadsDiaCard` (Início → Tarefas do consórcio; gerente/supervisor/sócio/master, mesmo card). Aparece mesmo com a meta desligada (histórico continua valendo).
+- Meta = `tasks.contacts_target` da tarefa `leads_dia` do dia (uma tarefa por dia → histórico fiel). Feitos = `crm_leads.created_at` no dia (fuso SP), agendados ou não. Bateu = feitos ≥ meta OU check manual (`task_completions.completed`).
+- Filtros 7/15 dias/mês/intervalo + colaborador; KPIs (feitos/prometidos, dias batidos até ontem, dias sem informar); grade colaborador × dia no md+ (1ª coluna fixa, rola pro lado), cartões com dias em fila no celular; toque na célula abre os leads do dia; Exportar Excel (abas "Por dia" e "Resumo").
+- "Dias sem informar" só conta dias em que alguém da equipe filtrada informou meta (domingo/folga não vira falta). Leitura paginada de 1000 em 1000 (limite do PostgREST).
