@@ -1901,3 +1901,9 @@ Aprovado pelo Felipe no protótipo "Atual × Novo" (canvas "Z Meta — Protótip
 - **`lib/GoalRing.js` (novo):** anel do herocard no desenho do protótipo (arco fino laranja com brilho, 96px no celular/132px no desktop, check + "Meta batida" ao fechar). **Marca % da META DO MÊS (primeira camada)** — decisão do Felipe (alternativa era "meta de hoje"). Substituiu o anel "de hoje" do colaborador e entrou nos herocards que não tinham anel: gerente, sócio/supervisor (vestuário e consórcio), colaborador consórcio e administrativo. Mesma fonte de vendido/camadas que a `TierBar` já usava em cada tela.
 - Resto de roxo/dourado em herocards: "vendido no mês" do colaborador consórcio (`#a78bfa`) e selo "Ajustado pelo dia da semana" (`#e3c98f`) → `goldlight`.
 - **`lib/monthlyReportPdf.js`:** constantes de cor trocadas pra paleta 60-30-10, `drawLogo` redesenhado com a marca nova (ladrilho + anéis abertos + flecha) e nome `zmeta.` no cabeçalho. Conferido gerando o PDF em node com dados fictícios.
+
+### 2026-12-25 (3) — Correções rápidas de herocard (revisão nas telas reais)
+- **Mês fechado:** herocard de gerente, sócio/supervisor (vestuário) e colaborador mostrava "Meta de hoje R$ 0,00 · mês fechado". Agora mostra "Vendido em {mês}" com o total vendido no mês.
+- **Rótulo do "falta":** o indicador "Falta pra meta do mês" mostrava o que faltava pra PRÓXIMA camada (ex.: Super Meta) com o nome errado. Agora diz "Falta pra {camada}" ou "Todas as metas batidas".
+- **"Ver como":** a faixa interna das views (verde-água/dourada) foi unificada na paleta e some quando o Master já mostra a faixa dele (prop `hideViewBanner`, passada por `app/admin/page.js`) — não empilha duas faixas.
+- Itens visuais maiores (barra de camadas no consórcio, números repetidos, mês sem metas, herocard do master) ficaram em mockup no canvas ("Herocards — melhorias propostas").

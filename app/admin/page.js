@@ -376,16 +376,16 @@ export default function AdminPage() {
         </div>
         {viewingProfile.role === "gerente" ? (
           isConsorcioView ? (
-            <GerenteViewConsorcio key={viewingProfile.id} profile={viewingProfile} tab={effectiveViewTab} viewedBySupervisor onBack={() => setViewingProfile(null)} />
+            <GerenteViewConsorcio key={viewingProfile.id} profile={viewingProfile} tab={effectiveViewTab} viewedBySupervisor hideViewBanner onBack={() => setViewingProfile(null)} />
           ) : (
-            <GerenteView key={viewingProfile.id} profile={viewingProfile} tab={effectiveViewTab} viewedBySupervisor onBack={() => setViewingProfile(null)} />
+            <GerenteView key={viewingProfile.id} profile={viewingProfile} tab={effectiveViewTab} viewedBySupervisor hideViewBanner onBack={() => setViewingProfile(null)} />
           )
         ) : viewingProfile.role === "administrativo" ? (
           <AdministrativoView key={viewingProfile.id} profile={viewingProfile} tab={effectiveViewTab} />
         ) : isConsorcioView ? (
-          <ColaboradorViewConsorcio key={viewingProfile.id} profile={viewingProfile} tab={effectiveViewTab} viewedByManager onBack={() => setViewingProfile(null)} />
+          <ColaboradorViewConsorcio key={viewingProfile.id} profile={viewingProfile} tab={effectiveViewTab} viewedByManager hideViewBanner onBack={() => setViewingProfile(null)} />
         ) : (
-          <ColaboradorView key={viewingProfile.id} profile={viewingProfile} tab={effectiveViewTab} viewedByManager onBack={() => setViewingProfile(null)} />
+          <ColaboradorView key={viewingProfile.id} profile={viewingProfile} tab={effectiveViewTab} viewedByManager hideViewBanner onBack={() => setViewingProfile(null)} />
         )}
       </AppShell>
     );
