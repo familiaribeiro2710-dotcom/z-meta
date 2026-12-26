@@ -12,11 +12,11 @@ export const metadata = {
   manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon-32.png?v=2", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16.png?v=2", sizes: "16x16", type: "image/png" },
+      { url: "/icon-192.png?v=2", sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" }],
   },
   appleWebApp: {
     capable: true,
@@ -47,9 +47,9 @@ export const viewport = {
   // identidade ANTIGA — nunca foi atualizada quando o app virou "navy + gold" em 2026-07-19 (ver
   // CONTEXTO_PROJETO.md, "Nova identidade visual"). Resultado: a barra de status do sistema (área
   // fora do DOM da página, pintada pelo navegador/PWA a partir desse meta) ficava roxa colada
-  // direto no header navy escuro logo abaixo — mal-ajambrado, "ofuscado". `navyfixed` (#12203a) é
+  // direto no header navy escuro logo abaixo — mal-ajambrado, "ofuscado". `navyfixed` (#142B4D) é
   // o mesmo tom fixo usado em headers/hero cards da nova identidade, sempre escuro nos dois temas.
-  themeColor: "#12203a",
+  themeColor: "#142B4D",
 };
 
 // Aplica a classe .dark em <html> antes do primeiro paint, a partir do cache em localStorage

@@ -8,24 +8,24 @@
    profiles.theme_preference. Nada aqui muda o visual padrão claro — só define o que muda
    quando `.dark` está presente. */
 :root {
-  --color-navy: 18 32 58;       /* #12203a — texto principal em fundo claro */
-  --color-paper: 245 243 238;   /* #f5f3ee — fundo da página */
-  --color-line: 231 227 217;    /* #e7e3d9 — bordas em cartões claros */
-  --color-muted: 125 122 111;   /* #7d7a6f — texto secundário */
-  --color-surface: 255 255 255; /* #ffffff — fundo de cards/inputs/modais */
+  --color-navy: 20 43 77;       /* #142B4D Azul Lago Fundo — texto principal (60-30-10, 2026-12) */
+  --color-paper: 230 231 233;   /* #E6E7E9 Cinza Cais — fundo da página */
+  --color-line: 213 214 216;    /* #D5D6D8 — bordas */
+  --color-muted: 95 107 122;    /* #5F6B7A — texto secundário */
+  --color-surface: 245 245 246; /* #F5F5F6 — fundo de cards/inputs/modais */
   /* redesign 2026-10-12: dourado de TEXTO (o #c9a15a puro não tem contraste em fundo claro) e
      dourado suave de fundo (item ativo do menu, avatar sem foto, chip "em jogo") */
-  --color-goldtext: 154 117 54;  /* #9a7536 */
-  --color-goldsoft: 246 237 220; /* #f6eddc */
+  --color-goldtext: 194 65 12;   /* #C2410C — laranja escuro p/ TEXTO em fundo claro (contraste) */
+  --color-goldsoft: 255 230 214; /* #FFE6D6 — laranja suave de fundo */
 }
 :root.dark {
-  --color-navy: 242 241 236;    /* texto principal claro sobre fundo escuro */
-  --color-paper: 11 18 32;      /* #0b1220 — fundo da página no escuro */
-  --color-line: 38 49 74;       /* divisórias sutis sobre navy escuro */
-  --color-muted: 154 163 184;   /* texto secundário com contraste sobre navy escuro */
-  --color-surface: 20 31 54;    /* #141f36 — fundo de cards/inputs/modais no escuro */
-  --color-goldtext: 228 199 137; /* #e4c789 */
-  --color-goldsoft: 42 39 27;
+  --color-navy: 238 241 246;    /* texto principal claro sobre fundo escuro */
+  --color-paper: 13 26 45;      /* #0D1A2D — fundo da página no escuro */
+  --color-line: 34 56 90;       /* divisórias sutis sobre navy escuro */
+  --color-muted: 154 168 191;   /* texto secundário com contraste sobre navy escuro */
+  --color-surface: 20 36 64;    /* #142440 — fundo de cards/inputs/modais no escuro */
+  --color-goldtext: 255 138 71;  /* #FF8A47 */
+  --color-goldsoft: 58 36 22;
 }
 
 html, body {
@@ -78,8 +78,8 @@ html, body {
     /* text-navyfixed (não text-navy) de propósito: o fundo dourado deste botão nunca muda entre
        os temas, então o texto também precisa ficar sempre escuro pra manter contraste — se
        fosse text-navy, viraria quase branco no tema escuro e sumiria em cima do dourado. */
-    @apply inline-flex items-center justify-center gap-2 text-navyfixed rounded-full px-5 py-2.5 text-sm font-bold tracking-wide active:scale-95 transition-all disabled:opacity-40 disabled:active:scale-100 disabled:hover:translate-y-0 disabled:hover:shadow-popgold shadow-popgold;
-    background: linear-gradient(135deg, #e4c789, #c9a15a);
+    @apply inline-flex items-center justify-center gap-2 text-white rounded-full px-5 py-2.5 text-sm font-bold tracking-wide active:scale-95 transition-all disabled:opacity-40 disabled:active:scale-100 disabled:hover:translate-y-0 disabled:hover:shadow-popgold shadow-popgold;
+    background: #FF6A13; /* 2026-12 Laranja Colete — o 10% da paleta 60-30-10 */
   }
   /* 2026-08-09 (pedido do Felipe, aprovado por mockup): leve "levante" no hover, além do
      active:scale-95 que já existia — só desktop de verdade (hover:hover evita ficar "grudado"
@@ -88,7 +88,7 @@ html, body {
     .btn:hover {
       filter: brightness(1.05);
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(201, 161, 90, 0.4);
+      box-shadow: 0 8px 20px -6px rgba(255, 106, 19, 0.6);
     }
   }
 
@@ -111,7 +111,7 @@ html, body {
   .btn-outline {
     /* hover:text-navyfixed pelo mesmo motivo do .btn: no hover o fundo vira dourado sólido,
        então o texto tem que continuar escuro nos dois temas. */
-    @apply inline-flex items-center justify-center gap-2 border-2 border-gold text-gold rounded-full px-5 py-2.5 text-sm font-bold tracking-wide hover:bg-gold hover:text-navyfixed active:scale-95 transition-all disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-2 border-2 border-navy text-navy rounded-full px-5 py-2.5 text-sm font-bold tracking-wide hover:bg-navy hover:text-surface active:scale-95 transition-all disabled:opacity-40;
   }
   @media (hover: hover) {
     .btn-outline:hover:not(:disabled) {
@@ -189,12 +189,12 @@ html, body {
     @apply w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0;
   }
   .rank-pos-1 {
-    background: linear-gradient(135deg, #e4c789, #c9a15a);
-    color: #12203a;
+    background: #FF6A13;
+    color: #fff;
   }
   .rank-pos-2 {
     background: #c7ccd6;
-    color: #12203a;
+    color: #142B4D;
   }
   .rank-pos-3 {
     background: #c88a5a;
@@ -335,10 +335,10 @@ input[type="time"].date-input {
 @layer components {
   .hero-card {
     @apply relative overflow-hidden rounded-3xl p-6 sm:p-7 text-white;
-    background: #12203a;
+    background: #142B4D;
   }
   :root.dark .hero-card {
-    background: #16233d;
+    background: #18294A;
     border: 1px solid rgb(var(--color-line));
   }
   /* indicadores que antes ficavam espremidos dentro do herocard: uma linha de cards claros
@@ -376,7 +376,7 @@ input[type="time"].date-input {
 .kpi-row > .kpi-tile:nth-child(n+5) { animation-delay: 220ms; }
 .kpi-tile { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s, background-color 0.2s, border-color 0.2s; }
 @media (hover: hover) {
-  .kpi-tile:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -22px rgba(18, 32, 58, 0.45); }
+  .kpi-tile:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -22px rgba(20, 43, 77, 0.45); }
 }
 
 /* Herocard com profundidade: anel tracejado dourado girando bem devagar + brilho suave no
@@ -386,7 +386,7 @@ input[type="time"].date-input {
   position: absolute;
   width: 520px; height: 520px; right: -190px; top: -230px;
   border-radius: 9999px;
-  border: 1.5px dashed rgba(228, 199, 137, 0.18);
+  border: 1.5px dashed rgba(255, 255, 255, 0.14);
   animation: zmSpin 140s linear infinite;
   pointer-events: none;
 }
@@ -395,7 +395,7 @@ input[type="time"].date-input {
   position: absolute;
   width: 420px; height: 420px; right: -160px; top: -200px;
   border-radius: 9999px;
-  background: radial-gradient(closest-side, rgba(228, 199, 137, 0.10), transparent);
+  background: radial-gradient(closest-side, rgba(255, 106, 19, 0.10), transparent);
   pointer-events: none;
 }
 .hero-card > :not(.absolute):not(.fixed) { position: relative; z-index: 1; }
@@ -418,7 +418,7 @@ input[type="time"].date-input {
 .tier-next { animation: zmPulse 2.2s ease-in-out infinite; }
 @keyframes zmGrowX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes zmShine { from { transform: translateX(-120%); } to { transform: translateX(320%); } }
-@keyframes zmPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(228, 199, 137, 0.55); } 50% { box-shadow: 0 0 0 5px rgba(228, 199, 137, 0); } }
+@keyframes zmPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 106, 19, 0.55); } 50% { box-shadow: 0 0 0 5px rgba(255, 106, 19, 0); } }
 
 /* Navegação: ícone da aba ativa sobe levemente; ponto da barra inferior cresce. */
 .nav-ico { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s; }
@@ -440,7 +440,7 @@ input[type="time"].date-input {
 
 /* Pódio do "Ranking de vendas" (lib/SalesRanking.js): blocos sobem do chão, avatar entra com pop. */
 .podium-block { transform-origin: bottom center; animation: zmGrowY 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.podium-1 { background: linear-gradient(180deg, #e4c789, #c9a15a); color: #12203a; }
+.podium-1 { background: #FF6A13; color: #fff; }
 .podium-2 { background: rgb(var(--color-line)); color: rgb(var(--color-muted)); }
 .podium-3 { background: #f3d3b5; color: #7c3a12; }
 .podium-avatar { animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }

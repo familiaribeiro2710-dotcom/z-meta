@@ -92,7 +92,7 @@ Todas as tabelas têm RLS habilitado. Multi-tenant por `empresa_id` (e a maioria
 | Tabela | Campos-chave | Observações |
 |---|---|---|
 | `profiles` | `id` (= `auth.users.id`), `role`, `username`, `empresa_id`, `loja_id`, `gerente_id`, `active`, `must_change_password`, `avatar_url`, `theme_preference` | `role` é um `CHECK` (`master_admin`/`socio`/`supervisor`/`gerente`/`colaborador`). `gerente_id` aponta pra outro profile (o gerente da equipe do colaborador). `theme_preference` (2026-09, `CHECK` `light`/`dark`, default `light`) — preferência de tema, ver seção 7 |
-| `empresas` | `id`, `name`, `active`, `plano` (`trial`/`pago`/`cancelado`), `valor_por_usuario`, `desconto`, `cnpj`, `logo_url`, `categoria_id`, `is_teste` (2026-11-28, bool default false — empresa de teste/demonstração: fica fora do MRR/potencial/alertas do Master e dos totais do Financeiro; só métrica, não muda acesso nem cobrança) | empresa-cliente (tenant raiz). `categoria_id` é **imutável depois que a empresa tem loja ou usuário** (trigger `prevent_categoria_change_after_setup`, ver seção 5) |
+| `empresas` | `id`, `name`, `active`, `plano` (`trial`/`pago`/`cancelado`), `valor_por_usuario`, `desconto`, `cnpj`, `logo_url`, `categoria_id` | empresa-cliente (tenant raiz). `categoria_id` é **imutável depois que a empresa tem loja ou usuário** (trigger `prevent_categoria_change_after_setup`, ver seção 5) |
 | `categorias_empresa` | `id`, `nome`, `slug`, `active` | segmento de negócio da empresa-cliente (vestuário, consórcio, comercial, ...) — tabela lookup em vez de enum fixo, porque a FORGE GROUP planeja vender pra outros segmentos além dos atuais. Cada categoria pode ter uma experiência de dashboard totalmente diferente (roteada pelo `slug`), mas **nem toda categoria nova precisa de uma engine nova**: `comercial` (2026-09) é uma cópia comercial de `consorcio` — reaproveita 100% das mesmas tabelas/componentes (`crm_leads`, `consorcio_goals`, `ConsorcioDashboard.js` etc.), só muda o nome exibido. `lib/categoria.js` (`isCrmCategoria(slug)`, hoje `["consorcio", "comercial"]`) é o único lugar que decide quais slugs usam essa engine — todo código que precisar diferenciar "funil de CRM" vs. "vestuário" deve checar por ali, nunca comparar `slug === "consorcio"` direto |
 | `lojas` | `id`, `empresa_id`, `name`, `active` | uma empresa pode ter várias lojas |
 | `loja_access` | `profile_id`, `loja_id`, `permission` (`ver`/`gerenciar`) | **só usada por supervisor** — sócio nunca depende disso (vê a empresa inteira implicitamente) |
@@ -172,18 +172,20 @@ npm run start    # roda o build de produção localmente
 
 Definida em `tailwind.config.js` e `app/globals.css`. Fonte: **Inter** (via `@fontsource`).
 
-**Nova identidade "navy + gold" (2026-07)**: dourado é a cor de ação/destaque padrão do app; o gradiente roxo→rosa foi rebaixado a "só comemoração" (meta batida, 100% das tarefas). Ver `CONTEXTO_PROJETO.md` seção 11 ("Nova identidade visual") pro racional completo e o que foi/não foi convertido.
+**Paleta 60-30-10 (2026-12, aprovada por protótipo)**: Cinza Cais (60% — fundo/cards), Azul Lago Fundo (30% — texto, herocards, faixas) e Laranja Colete `#FF6A13` (10% — só botão principal, FAB, aba ativa, progresso da meta e anel). Os tokens `gold*` **mantêm o nome por compatibilidade** (~400 usos), mas agora são laranja. Logo novo = "A · Alvo" (`lib/Logo.js`, exporta `LogoMark`): ladrilho azul, anéis brancos, centro + flecha laranja; nome escrito `zmeta.`. Ícones PWA em `public/` gerados do mesmo SVG (cache-bust `?v=2`).
 
-| Token | Cor | Uso |
-|---|---|---|
-| `navy` | `#12203a` | texto principal (fundo claro), base do tema |
-| `gold` / `goldlight` | `#c9a15a` / `#e4c789` | **cor de destaque padrão** — botão de ação (`.btn`), avatar fallback, valores em rankings/listas escuras |
-| `paper` | `#f5f3ee` | fundo da página (mantido claro — não houve flip pra dark mode global, decisão deliberada) |
-| `line` | `#e7e3d9` | bordas em cartões claros |
-| `muted` | `#7d7a6f` | texto secundário em fundo claro |
-| `purple` → `pink` | `#7c3aed` → `#ec4899` | gradiente **reservado só pra comemoração** (`.btn-hype`, `.gradient-text`) — nunca em botão de ação comum |
-| `teal`, `orange`, `blue`, `lime` | — | cores de apoio por contexto (ícones, badges pontuais) |
-| `success` / `warn` / `danger` | `#16a34a` / `#d97706` / `#dc2626` | estados (também usados nos chips `.chip-ok/warn/danger` em fundo escuro) |
+| Token | Claro | Escuro | Uso |
+|---|---|---|---|
+| `navy` | `#142B4D` | `#EEF1F6` | texto principal (flipa) |
+| `navyfixed` | `#142B4D` | `#142B4D` | fundos sempre escuros (herocard, faixas da landing) |
+| `paper` | `#E6E7E9` | `#0D1A2D` | fundo da página |
+| `surface` | `#F5F5F6` | `#142440` | cards/inputs/modais (no lugar de `bg-white`) |
+| `line` / `muted` | `#D5D6D8` / `#5F6B7A` | `#22385A` / `#9AA8BF` | bordas / texto secundário |
+| `gold` / `goldlight` | `#FF6A13` / `#FF8A47` | igual | destaque (laranja). Texto sobre laranja = **branco** |
+| `goldtext` / `goldsoft` | `#C2410C` / `#FFE6D6` | `#FF8A47` / `#3A2416` | laranja de TEXTO em fundo claro (contraste) / fundo suave |
+| `purple` → `pink` | `#7c3aed` → `#ec4899` | — | só comemoração (`.btn-hype`) |
+
+`.btn` = laranja sólido com texto branco; `.btn-outline` = contorno azul (navy). `rank-pos-1`/`podium-1` = laranja.
 
 Classes utilitárias centrais (`@layer components` em `globals.css`):
 - **Fundo claro** (padrão da maioria das telas): `.card` (borda + sombra + hover leve), `.input`, `.label`, `.badge`.
@@ -205,6 +207,6 @@ Tema PWA: `theme_color`/`background_color` em `public/manifest.json`, ícones em
 
 ## Redesign 2026-10-12 (navegação e visual)
 
-- Navegação no `AppShell` (atualizado 2026-11-28, redesign v2): **barra flutuante** — celular = cápsula de vidro solta da borda embaixo (some ao rolar pra baixo, volta ao rolar pra cima; abas `hideOnMobile` fora); `md+` = dock centralizado embaixo (abas `hideOnMobile` só no `lg`). Não existe mais trilho/menu lateral. Cabeçalho do topo flutua no `md+`. Toda tela que usa `AppShell` com `tabs` herda isso. Botão flutuante "+" no celular: a tela registra a ação com `useShellFab({ key, label, onClick })` (exportado de `lib/AppShell.js`) — hoje só o colaborador de vestuário (Início, mês atual → folha "Lançar venda"). Conteúdo novo perto do rodapé precisa respeitar o `pb-32` do `<main>` (a barra fica por cima).
+- Navegação por aparelho no `AppShell`: barra inferior (celular), trilho de ícones (`md`), menu lateral (`lg:landscape`). Toda tela que usa `AppShell` com `tabs` herda isso.
 - Telas de gestão de vestuário usam `GESTAO_TABS` (Início/Tarefas/Equipe/Metas/Online/Leads); colaborador segue `EMPRESA_TABS`. Ao criar aba nova de gestão de vestuário, colocar em `GESTAO_TABS` e conferir as condições de `tab` em `HierarchyHome.js`.
 - Herocard = `.hero-card` (um só estilo pra todos os papéis); barra de camadas = `<TierBar>`; indicadores abaixo do herocard = `.kpi-row` + `.kpi-tile`. `.card-dark` é claro desde o redesign (utilitários brancos remapeados em `globals.css`). Detalhes em `CONTEXTO_PROJETO.md`.

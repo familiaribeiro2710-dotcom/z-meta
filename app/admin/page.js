@@ -512,7 +512,7 @@ export default function AdminPage() {
                 <span className="text-xs text-muted mb-1">{b.count}</span>
                 <div
                   className="w-full rounded-t-xl transition-all"
-                  style={{ height: `${Math.max(4, (b.count / maxGrowth) * 88)}px`, background: "linear-gradient(180deg, #e4c789, #c9a15a)" }}
+                  style={{ height: `${Math.max(4, (b.count / maxGrowth) * 88)}px`, background: "rgb(var(--color-navy))" }}
                 />
                 <span className="text-[11px] text-muted mt-1.5 capitalize">{b.label}</span>
               </div>
@@ -583,7 +583,7 @@ export default function AdminPage() {
               <button
                 onClick={() => setFilterOpen((v) => !v)}
                 className={`p-2 rounded-full border transition-all ${
-                  filterOpen ? "bg-goldlight text-navyfixed border-goldlight" : "border-white/15 text-white/60 hover:border-goldlight hover:text-goldlight"
+                  filterOpen ? "bg-goldlight text-white border-goldlight" : "border-white/15 text-white/60 hover:border-goldlight hover:text-goldlight"
                 }`}
                 title="Ordenar empresas"
               >
@@ -763,8 +763,8 @@ function EmpresaAvatar({ empresaId, logoUrl, name, onChanged }) {
         <img src={logoUrl} alt={name} className="w-full h-full object-cover" />
       ) : (
         <div
-          className="w-full h-full flex items-center justify-center text-navyfixed font-bold text-sm"
-          style={{ background: "linear-gradient(135deg, #e4c789, #c9a15a)" }}
+          className="w-full h-full flex items-center justify-center text-white font-bold text-sm"
+          style={{ background: "#FF6A13" }}
         >
           {initials}
         </div>
@@ -798,7 +798,7 @@ const ROLE_META = {
   socio: { label: "Sócio", color: "#6b7280", bg: "rgba(148,163,184,0.18)" },
   supervisor: { label: "Supervisor", color: "#2563eb", bg: "rgba(37,99,235,0.12)" },
   // 2026-07-21: exclusivo de empresas consórcio — confirma/recusa vendas, sem gerenciar loja.
-  administrativo: { label: "Administrativo", color: "#c9a15a", bg: "rgba(201,161,90,0.15)" },
+  administrativo: { label: "Administrativo", color: "#FF6A13", bg: "rgba(255,106,19,0.15)" },
 };
 
 function PendentesTab() {
@@ -1153,7 +1153,7 @@ function FinanceiroRow({ row, onSave }) {
       </div>
       {dirty && (
         <div className="mt-3">
-          <button className="btn-outline !py-1.5 !text-xs !border-goldlight !text-goldlight hover:!bg-goldlight hover:!text-navyfixed" onClick={save} disabled={saving}>
+          <button className="btn-outline !py-1.5 !text-xs !border-goldlight !text-goldlight hover:!bg-goldlight hover:!text-white" onClick={save} disabled={saving}>
             {saving ? "Salvando…" : "Salvar"}
           </button>
         </div>
@@ -1491,7 +1491,7 @@ function FaturamentoHistorico({ empresa, onBack }) {
                   <AutoFitText className="text-[10px] text-muted mb-1" minPx={7}>{formatBRL(r.faturamento).replace("R$", "").trim()}</AutoFitText>
                   <div
                     className="w-full rounded-t-xl transition-all"
-                    style={{ height: `${Math.max(4, (Number(r.faturamento) / maxVal) * 96)}px`, background: "linear-gradient(180deg, #e4c789, #c9a15a)" }}
+                    style={{ height: `${Math.max(4, (Number(r.faturamento) / maxVal) * 96)}px`, background: "rgb(var(--color-navy))" }}
                   />
                   <span className="text-[11px] text-muted mt-1.5 whitespace-nowrap">{monthShortLabel(r.month)}</span>
                 </div>

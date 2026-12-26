@@ -20,10 +20,10 @@ module.exports = {
     extend: {
       colors: {
         navy: withOpacity("--color-navy"),
-        navyfixed: "#12203a",
-        navylight: "#1c2e4d",
-        gold: "#c9a15a",
-        goldlight: "#e4c789",
+        navyfixed: "#142B4D",
+        navylight: "#1E3A63",
+        gold: "#FF6A13",
+        goldlight: "#FF8A47",
         paper: withOpacity("--color-paper"),
         line: withOpacity("--color-line"),
         muted: withOpacity("--color-muted"),
@@ -50,12 +50,12 @@ module.exports = {
         sans: ["Inter", "Helvetica Neue", "Arial", "sans-serif"],
       },
       boxShadow: {
-        soft: "0 2px 10px rgba(18,32,58,0.06)",
-        card: "0 4px 20px rgba(18,32,58,0.08)",
+        soft: "0 2px 10px rgba(20,43,77,0.06)",
+        card: "0 4px 20px rgba(20,43,77,0.08)",
         pop: "0 8px 24px rgba(124,58,237,0.18)",
-        // nova identidade: dourado vira a sombra de destaque padrão (botão/ação principal);
+        // 2026-12: tokens `gold*` mantêm o nome por compatibilidade, mas agora são o Laranja Colete (#FF6A13). Antes: dourado vira a sombra de destaque padrão (botão/ação principal);
         // "pop" (roxo→rosa) fica reservada só pros botões de comemoração (.btn-hype).
-        popgold: "0 8px 22px rgba(201,161,90,0.35)",
+        popgold: "0 8px 22px -8px rgba(255,106,19,0.55)",
         navycard: "0 4px 20px rgba(0,0,0,0.25)",
       },
       borderRadius: {
