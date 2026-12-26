@@ -432,6 +432,9 @@ input[type="time"].date-input {
 /* Anel da meta de hoje no herocard do colaborador: enche do zero ao abrir e anima ao lançar. */
 .day-ring { transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1); animation: zmRing 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @keyframes zmRing { from { stroke-dashoffset: 251.3; } }
+/* 2026-12: anel da Meta do mês (lib/GoalRing.js) — enche do zero ao abrir. */
+.goal-ring { transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1); animation: zmGoalRing 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes zmGoalRing { from { stroke-dashoffset: var(--ring-c); } }
 
 /* Acessibilidade: quem pediu menos movimento no aparelho não recebe nenhuma dessas animações. */
 @media (prefers-reduced-motion: reduce) {
